@@ -1,0 +1,37 @@
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+logs/
+
+# Repository contents (but keep the directory structure)
+repositories/*/
+!repositories/.gitkeep
+!repositories/README.md
+
+# Temporary files
+*.tmp
+*.swp
+*~
+.#*
+
+# Claude files (keep only the main guides)
+.claude/
+claude-chats.txt

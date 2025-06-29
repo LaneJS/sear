@@ -1,0 +1,306 @@
+{
+  "organization": "sear-pos",
+  "repositories": [
+    {
+      "name": "sear-api-gateway",
+      "type": "service",
+      "category": "core-api",
+      "description": "Central API Gateway for Sear Restaurant POS System",
+      "phase": 1
+    },
+    {
+      "name": "sear-api-orders",
+      "type": "service",
+      "category": "core-api",
+      "description": "Order management microservice",
+      "phase": 1
+    },
+    {
+      "name": "sear-api-menu",
+      "type": "service",
+      "category": "core-api",
+      "description": "Menu and catalog management service",
+      "phase": 1
+    },
+    {
+      "name": "sear-api-payments",
+      "type": "service",
+      "category": "core-api",
+      "description": "Payment processing service",
+      "phase": 1
+    },
+    {
+      "name": "sear-api-auth",
+      "type": "service",
+      "category": "core-api",
+      "description": "Authentication & authorization service",
+      "phase": 1
+    },
+    {
+      "name": "sear-api-kitchen",
+      "type": "service",
+      "category": "extended-api",
+      "description": "Kitchen display system (KDS) service",
+      "phase": 2
+    },
+    {
+      "name": "sear-api-inventory",
+      "type": "service",
+      "category": "extended-api",
+      "description": "Inventory management service",
+      "phase": 2
+    },
+    {
+      "name": "sear-api-customers",
+      "type": "service",
+      "category": "extended-api",
+      "description": "Customer management & loyalty service",
+      "phase": 2
+    },
+    {
+      "name": "sear-api-employees",
+      "type": "service",
+      "category": "extended-api",
+      "description": "Employee management service",
+      "phase": 2
+    },
+    {
+      "name": "sear-api-analytics",
+      "type": "service",
+      "category": "extended-api",
+      "description": "Reporting and analytics service",
+      "phase": 2
+    },
+    {
+      "name": "sear-api-notifications",
+      "type": "service",
+      "category": "extended-api",
+      "description": "Notification service (SMS, email, push)",
+      "phase": 2
+    },
+    {
+      "name": "sear-api-delivery",
+      "type": "service",
+      "category": "extended-api",
+      "description": "Delivery integration service",
+      "phase": 2
+    },
+    {
+      "name": "sear-api-locations",
+      "type": "service",
+      "category": "extended-api",
+      "description": "Multi-location management service",
+      "phase": 2
+    },
+    {
+      "name": "sear-api-integration",
+      "type": "service",
+      "category": "extended-api",
+      "description": "Third-party integrations service",
+      "phase": 2
+    },
+    {
+      "name": "sear-api-files",
+      "type": "service",
+      "category": "extended-api",
+      "description": "File storage service",
+      "phase": 2
+    },
+    {
+      "name": "sear-events-processor",
+      "type": "service",
+      "category": "event-services",
+      "description": "Main event processing service",
+      "phase": 2
+    },
+    {
+      "name": "sear-events-saga",
+      "type": "service",
+      "category": "event-services",
+      "description": "Saga orchestration service",
+      "phase": 2
+    },
+    {
+      "name": "sear-events-sync",
+      "type": "service",
+      "category": "event-services",
+      "description": "Data synchronization service",
+      "phase": 2
+    },
+    {
+      "name": "sear-events-audit",
+      "type": "service",
+      "category": "event-services",
+      "description": "Audit log processor",
+      "phase": 2
+    },
+    {
+      "name": "sear-web-pos",
+      "type": "frontend",
+      "category": "web-apps",
+      "description": "Main POS terminal (Angular)",
+      "phase": 1
+    },
+    {
+      "name": "sear-web-kitchen",
+      "type": "frontend",
+      "category": "web-apps",
+      "description": "Kitchen display system (Angular)",
+      "phase": 2
+    },
+    {
+      "name": "sear-web-dashboard",
+      "type": "frontend",
+      "category": "web-apps",
+      "description": "Management dashboard (Angular)",
+      "phase": 2
+    },
+    {
+      "name": "sear-web-kiosk",
+      "type": "frontend",
+      "category": "web-apps",
+      "description": "Customer self-service kiosk (Angular)",
+      "phase": 2
+    },
+    {
+      "name": "sear-web-online",
+      "type": "frontend",
+      "category": "web-apps",
+      "description": "Online ordering website (Next.js)",
+      "phase": 2
+    },
+    {
+      "name": "sear-web-portal",
+      "type": "frontend",
+      "category": "web-apps",
+      "description": "Restaurant owner portal (Angular)",
+      "phase": 2
+    },
+    {
+      "name": "sear-mobile-customer",
+      "type": "mobile",
+      "category": "mobile-apps",
+      "description": "Customer mobile app (React Native)",
+      "phase": 3
+    },
+    {
+      "name": "sear-mobile-driver",
+      "type": "mobile",
+      "category": "mobile-apps",
+      "description": "Delivery driver app (React Native)",
+      "phase": 3
+    },
+    {
+      "name": "sear-mobile-manager",
+      "type": "mobile",
+      "category": "mobile-apps",
+      "description": "Manager mobile app (React Native)",
+      "phase": 3
+    },
+    {
+      "name": "sear-mobile-waiter",
+      "type": "mobile",
+      "category": "mobile-apps",
+      "description": "Waiter/server app (React Native)",
+      "phase": 3
+    },
+    {
+      "name": "sear-infra-kubernetes",
+      "type": "infrastructure",
+      "category": "infrastructure",
+      "description": "Kubernetes manifests and Helm charts",
+      "phase": 2
+    },
+    {
+      "name": "sear-infra-terraform",
+      "type": "infrastructure",
+      "category": "infrastructure",
+      "description": "Terraform infrastructure as code",
+      "phase": 2
+    },
+    {
+      "name": "sear-infra-monitoring",
+      "type": "infrastructure",
+      "category": "infrastructure",
+      "description": "Monitoring and observability configs",
+      "phase": 2
+    },
+    {
+      "name": "sear-infra-ci",
+      "type": "infrastructure",
+      "category": "infrastructure",
+      "description": "CI/CD pipeline definitions",
+      "phase": 1
+    },
+    {
+      "name": "sear-lib-common",
+      "type": "library",
+      "category": "java-libraries",
+      "description": "Common Java utilities and base classes",
+      "phase": 1
+    },
+    {
+      "name": "sear-lib-security",
+      "type": "library",
+      "category": "java-libraries",
+      "description": "Security utilities and filters",
+      "phase": 1
+    },
+    {
+      "name": "sear-lib-events",
+      "type": "library",
+      "category": "java-libraries",
+      "description": "Event definitions and utilities",
+      "phase": 1
+    },
+    {
+      "name": "sear-lib-ui-components",
+      "type": "library",
+      "category": "js-libraries",
+      "description": "Shared Angular components",
+      "phase": 2
+    },
+    {
+      "name": "sear-lib-api-client",
+      "type": "library",
+      "category": "js-libraries",
+      "description": "TypeScript API client",
+      "phase": 2
+    },
+    {
+      "name": "sear-tools-cli",
+      "type": "tool",
+      "category": "dev-tools",
+      "description": "CLI tools for developers",
+      "phase": 2
+    },
+    {
+      "name": "sear-tools-migrator",
+      "type": "tool",
+      "category": "dev-tools",
+      "description": "Database migration tools",
+      "phase": 2
+    },
+    {
+      "name": "sear-docs",
+      "type": "documentation",
+      "category": "documentation",
+      "description": "Main documentation site",
+      "phase": 1
+    },
+    {
+      "name": "sear-docs-api",
+      "type": "documentation",
+      "category": "documentation",
+      "description": "API documentation",
+      "phase": 1
+    },
+    {
+      "name": "sear-docs-architecture",
+      "type": "documentation",
+      "category": "documentation",
+      "description": "Architecture decision records",
+      "phase": 1
+    }
+  ]
+}
