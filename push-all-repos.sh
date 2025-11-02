@@ -16,6 +16,19 @@ GITHUB_ORG="sear-pos"
 BASE_URL="https://github.com/${GITHUB_ORG}"
 REPOS_DIR="repositories"
 
+# Check if required tools are installed
+if ! command -v git &> /dev/null; then
+    echo -e "${RED}[ERROR]${NC} git is required but not installed. Please install git first."
+    echo "Install with: sudo apt-get install git (Ubuntu/Debian) or brew install git (macOS)"
+    exit 1
+fi
+
+if ! command -v jq &> /dev/null; then
+    echo -e "${RED}[ERROR]${NC} jq is required but not installed. Please install jq first."
+    echo "Install with: sudo apt-get install jq (Ubuntu/Debian) or brew install jq (macOS)"
+    exit 1
+fi
+
 # Function to print colored output
 print_status() {
     echo -e "${BLUE}[INFO]${NC} $1"
@@ -32,6 +45,17 @@ print_error() {
 print_warning() {
     echo -e "${YELLOW}[WARNING]${NC} $1"
 }
+
+# Validate repositories.json exists and is valid JSON
+if [ ! -f "repositories.json" ]; then
+    print_error "repositories.json not found!"
+    exit 1
+fi
+
+if ! jq empty repositories.json 2>/dev/null; then
+    print_error "repositories.json is not valid JSON!"
+    exit 1
+fi
 
 # Parse repositories.json and extract repository names
 print_status "Reading repository list from repositories.json..."

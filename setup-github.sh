@@ -13,6 +13,19 @@ NC='\033[0m' # No Color
 
 GITHUB_ORG="sear-pos"
 
+# Check if required tools are installed
+if ! command -v git &> /dev/null; then
+    echo -e "${RED}[ERROR]${NC} git is required but not installed. Please install git first."
+    echo "Install with: sudo apt-get install git (Ubuntu/Debian) or brew install git (macOS)"
+    exit 1
+fi
+
+if ! command -v jq &> /dev/null; then
+    echo -e "${RED}[ERROR]${NC} jq is required but not installed. Please install jq first."
+    echo "Install with: sudo apt-get install jq (Ubuntu/Debian) or brew install jq (macOS)"
+    exit 1
+fi
+
 print_status() {
     echo -e "${BLUE}[INFO]${NC} $1"
 }
@@ -44,6 +57,17 @@ if ! gh auth status &> /dev/null; then
     exit 1
 fi
 
+# Validate repositories.json exists and is valid JSON
+if [ ! -f "repositories.json" ]; then
+    print_error "repositories.json not found!"
+    exit 1
+fi
+
+if ! jq empty repositories.json 2>/dev/null; then
+    print_error "repositories.json is not valid JSON!"
+    exit 1
+fi
+
 print_status "This script will help you create:"
 echo "  1. The GitHub organization (if needed)"
 echo "  2. All repositories defined in repositories.json"
@@ -68,13 +92,12 @@ echo ""
 print_status "Creating individual repositories..."
 echo ""
 
-# Create each repository
-jq -r '.repositories[] | @base64' repositories.json | while read -r repo_encoded; do
-    # Decode the repository object
-    repo=$(echo "$repo_encoded" | base64 --decode)
+# Create each repository - using direct jq iteration instead of base64 encoding
+# This is more portable and avoids base64 compatibility issues between macOS and Linux
+jq -c '.repositories[]' repositories.json | while read -r repo; do
     name=$(echo "$repo" | jq -r '.name')
     description=$(echo "$repo" | jq -r '.description')
-    
+
     print_status "Creating ${GITHUB_ORG}/${name}..."
     if gh repo create "${GITHUB_ORG}/${name}" --public --description "$description" 2>/dev/null; then
         print_success "Created $name"
